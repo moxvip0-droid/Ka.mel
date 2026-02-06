@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شبكة أبو كروت - تسجيل الدخول 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #0a3d62;
+            --secondary: #079992;
+            --accent: #f6b93b;
+            --light: #f5f6fa;
+            --dark: #2d3436;
+            --success: #00b894;
+            --danger: #e55039;
+            --purple: #8e44ad;
+            --pink: #fd79a8;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation: float 20s infinite linear;
+        }
+        
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 15%;
+            animation: float 25s infinite linear reverse;
+        }
+        
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation: float 15s infinite linear;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--pink), var(--secondary), var(--purple));
+            animation: shimmer 3s infinite linear;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--accent), var(--pink), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: glow 2s infinite alternate;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .login-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .login-title i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .login-title h2 {
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(246, 185, 59, 0.3);
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--secondary), var(--success));
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(45deg, var(--danger), #c23616);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .update-control {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+        
+        .update-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .update-info i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .cards-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .section-title h2 {
+            font-size: 1.8rem;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-name {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .card-price {
+            background: var(--secondary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .card-details {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .sellers-list {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .sellers-list h3 {
+            margin-bottom: 15px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .seller-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .seller-item:last-child {
+            border-bottom: none;
+        }
+        
+        .seller-name {
+            font-weight: 600;
+        }
+        
+        .seller-location {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .network-info {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .owner-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .owner-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--purple), var(--pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .owner-details h3 {
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+        
+        .protocols {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .protocol {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .protocol i {
+            color: var(--success);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            background: var(--success);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.5s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -500px 0;
+            }
+            100% {
+                background-position: 500px 0;
+            }
+        }
+        
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 5px rgba(246, 185, 59, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(246, 185, 59, 0.8), 0 0 30px rgba(246, 185, 59, 0.6);
+            }
+        }
+        
+        .login-footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- الأشكال العائمة في الخلفية -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <!-- الإشعارات -->
+    <div id="notification" class="notification"></div>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- العنوان الرئيسي -->
+        <header class="header">
+            <h1><i class="fas fa-wifi"></i> شبكة أبو كروت للاتصالات المتطورة</h1>
+            <p>أسرع شبكة اتصالات في المنطقة - نسخة 2026 المتطورة</p>
+        </header>
+        
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <!-- قسم تسجيل الدخول -->
+            <section class="login-section">
+                <div class="login-title">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <h2>تسجيل الدخول إلى الشبكة</h2>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="cardName"><i class="fas fa-id-card"></i> اسم الكارت</label>
+                        <select id="cardName" class="form-control" required>
+                            <option value="">اختر نوع الكارت</option>
+                            <option value="100">كارت أبو 300 ميجا</option>
+                            <option value="200">كارت أبو 700 ميجا</option>
+                            <option value="500">كارت أبو 2 جيجا</option>
+                            <option value="1000">كارت أبو 4 جيجا</option>
+                            <option value="2000">كارت أبو 5 جيجا</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="username"><i class="fas fa-user"></i> اسم المستخدم</label>
+                        <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                        <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول إلى الشبكة
+                    </button>
+                </form>
+                
+                <!-- قسم التحكم في التحديثات -->
+                <div class="update-control">
+                    <div class="update-info">
+                        <i class="fas fa-sync-alt"></i>
+                        <div>
+                            <p>التحديثات التلقائية مفعلة</p>
+                            <p>آخر تحديث: 15 مايو 2026</p>
+                        </div>
+                    </div>
+                    <button id="cancelUpdateBtn" class="btn btn-danger">
+                        <i class="fas fa-times-circle"></i> إلغاء التحديثات
+                    </button>
+                </div>
+            </section>
+            
+            <!-- قسم البطاقات والأسعار -->
+            <section class="cards-section">
+                <div class="section-title">
+                    <i class="fas fa-credit-card"></i>
+                    <h2>أسعار وباقات الكروت</h2>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card-item">
+                        <div class="card-header">
+                            <div class="card-name">كارت 100 ميجا</div>
+                            <div class="card-price">10 ريال</div>
+                        </div>
+                        <div class="card-details">
+                            <p>سرعة تصل إلى 100 ميجابايت/ثانية</p>
+                            <p>صلاحية 7 أيام</p>
+                            <p>استخدام غير محدود لساعة الذروة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item">
+                        <div class="card-header">
+                            <div class="card-name">كارت 200 ميجا</div>
+                            <div class="card-price">18 ريال</div>
+                        </div>
+                        <div class="card-details">
+                            <p>سرعة تصل إلى 200 ميجابايت/ثانية</p>
+                            <p>صلاحية 10 أيام</p>
+                            <p>مكافأة 50 ميجا إضافية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item">
+                        <div class="card-header">
+                            <div class="card-name">كارت 500 ميجا</div>
+                            <div class="card-price">35 ريال</div>
+                        </div>
+                        <div class="card-details">
+                            <p>سرعة تصل إلى 500 ميجابايت/ثانية</p>
+                            <p>صلاحية 15 يوم</p>
+                            <p>كسب 100 ميجا إضافية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-item">
+                        <div class="card-header">
+                            <div class="card-name">كارت 2 جيجا</div>
+                            <div class="card-price">60 ريال</div>
+                        </div>
+                        <div class="card-details">
+                            <p>سرعة تصل إلى 1 جيجابايت/ثانية</p>
+                            <p>صلاحية 30 يوم</p>
+                            <p>كسب 500 ميجا إضافية</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نقاط البيع -->
+                <div class="sellers-list">
+                    <h3><i class="fas fa-store"></i> نقاط البيع المعتمدة - منطقة العزلة</h3>
+                    <div class="seller-item">
+                        <div class="seller-name">أمين سلام</div>
+                        <div class="seller-location">شارع الملك فهد - هاتف: 0551234567</div>
+                    </div>
+                    <div class="seller-item">
+                        <div class="seller-name">خالد الفقي</div>
+                        <div class="seller-location">سوق العزلة المركزي - هاتف: 0557654321</div>
+                    </div>
+                    <div class="seller-item">
+                        <div class="seller-name">أحمد السلمي</div>
+                        <div class="seller-location">ميدان النخيل - هاتف: 0559876543</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- معلومات الشبكة والمالك -->
+        <footer class="network-info">
+            <div class="owner-info">
+                <div class="owner-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="owner-details">
+                    <h3>صاحب الشبكة</h3>
+                    <p>رقم الهاتف: <strong>0550123456</strong></p>
+                  
